@@ -195,8 +195,8 @@ class RiveFile {
     int artboardId = 0;
     var artboardLookup = HashMap<int, Artboard>();
     var importStack = ImportStack();
-    // var objects = clock == null ? null : <Core<CoreContext>>[]; // TODO comment objects
-    // var imports = clock == null ? null : <Core<CoreContext>>[]; // TODO comment objects
+    // var objects = clock == null ? null : <Core<CoreContext>>[]; // comment objects
+    // var imports = clock == null ? null : <Core<CoreContext>>[]; // comment objects
     while (!reader.isEOF) {
       final object = _readRuntimeObject(reader, propertyToField, generator);
       if (object == null) {

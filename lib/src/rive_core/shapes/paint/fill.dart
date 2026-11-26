@@ -20,7 +20,7 @@ class Fill extends FillBase {
     if (fillRule >= PathFillType.values.length) {
       if (!_incompatibleEverLogged) {
         _incompatibleEverLogged = true;
-        _logr.warn(() => 'fillRule not compatible > $fillRule');
+        _logr.log(() => 'fillRule not compatible > $fillRule');
       }
       fillRule = 0;
     }

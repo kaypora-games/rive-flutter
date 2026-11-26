@@ -1,7 +1,17 @@
 /// Text Wrappers to force TextDirection.ltr
 
+import 'dart:ui' as ui;
+
 import 'package:rive/math.dart';
 import 'package:rive_common/rive_text.dart';
+import 'package:stokanal/core.dart';
+
+extension on ui.TextDirection {
+  TextDirection get toRiveDirection => switch (this) {
+    ui.TextDirection.rtl => TextDirection.rtl,
+    ui.TextDirection.ltr => TextDirection.ltr,
+  };
+}
 
 /// Created to override the TextDirection property of GlyphRun
 class ParagraphWrapper extends Paragraph {
@@ -10,7 +20,7 @@ class ParagraphWrapper extends Paragraph {
   ParagraphWrapper(this.paragraph);
 
   @override
-  TextDirection get direction => TextDirection.ltr;
+  TextDirection get direction => RiveSettings().direction.toRiveDirection;
 
   @override
   List<GlyphRun> get runs => paragraph.runs
@@ -25,7 +35,7 @@ class GlyphRunWrapper extends GlyphRun {
   GlyphRunWrapper(this.run);
 
   @override
-  TextDirection get direction => TextDirection.ltr;
+  TextDirection get direction => RiveSettings().direction.toRiveDirection;
 
   @override
   double advanceAt(int index) => run.advanceAt(index);
