@@ -1,4 +1,4 @@
-import 'package:plato/plato.dart';
+import 'package:plato/plato.dart' hide Event;
 import 'package:rive/src/core/core.dart';
 import 'package:rive/src/generated/rive_core_beans.dart';
 import 'package:rive/src/rive_core/animation/keyed_object.dart';
