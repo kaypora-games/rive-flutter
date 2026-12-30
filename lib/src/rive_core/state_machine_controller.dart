@@ -238,9 +238,9 @@ class LayerController implements Tickerable {
             '$_transition' ;
         if (_tooManyIterationsCollected.add(transition)) {
           layerApplySane = false; // flag as not sane only when logging to telemetry
-          Telemetry()
-              ..log(() => 'TOO MANY ITERATIONS > $i | ${core.runtimeType} ${runtime?.artboard.name} | $transition')
-              ..error('Too many iterations', expected: true);
+          if (kDebugMode) _logr.warn(() => 'TOO MANY ITERATIONS > $i | ${core.runtimeType} ${runtime?.artboard.name} | $transition');
+          else _logr.telemeter.log(() => 'TOO MANY ITERATIONS > $i | ${core.runtimeType} ${runtime?.artboard.name} | $transition');
+          // Telemetry().error('Too many iterations', expected: true);
         }
         return false;
       }
